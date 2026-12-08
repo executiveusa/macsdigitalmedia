@@ -13,7 +13,13 @@ test("hero motion responds to scroll while ordinary sections stay static", async
   const heroBefore = await heroLayer.evaluate((node) => getComputedStyle(node).transform);
   const programsBefore = await programs.evaluate((node) => getComputedStyle(node).transform);
 
-  await page.evaluate(() => window.scrollTo({ top: 720, behavior: "instant" }));
+  // Scroll past the top of the hero image frame. On phones the frame sits below the
+  // headline, so a fixed offset breaks whenever the headline wording changes length.
+  await page.evaluate(() => {
+    const frame = document.querySelector(".editorial-hero__motion-frame");
+    const frameTop = frame ? frame.getBoundingClientRect().top + window.scrollY : 0;
+    window.scrollTo({ top: frameTop + 320, behavior: "instant" });
+  });
   await page.waitForTimeout(650);
 
   const heroAfter = await heroLayer.evaluate((node) => getComputedStyle(node).transform);
