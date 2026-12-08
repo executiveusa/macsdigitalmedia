@@ -133,7 +133,7 @@ export const editorialHome: Record<Locale, EditorialHome> = {
     builtItems: [
       {
         name: "Buffer Blaster",
-        line: "Turns one voice note or job photo into a week of posts for you to approve.",
+        line: "Turns a voice note or job photo into posts for you to approve.",
         href: "/work/buffer-blaster",
       },
       {
@@ -223,7 +223,7 @@ export const editorialHome: Record<Locale, EditorialHome> = {
       {
         topic: "Seguimiento",
         before: "Prospectos que se enfrían cuando estás atendiendo clientes o en operación.",
-        after: "Respuesta automática en 60 segundos y seguimiento constante para no perder ventas.",
+        after: "Cada nuevo contacto recibe una respuesta rápida, aunque estés trabajando.",
       },
       {
         topic: "Propiedad",
@@ -273,7 +273,7 @@ export const editorialHome: Record<Locale, EditorialHome> = {
     builtItems: [
       {
         name: "Buffer Blaster",
-        line: "Convierte una nota de voz o foto de tu negocio en una semana de contenido listo para aprobar.",
+        line: "Convierte una nota de voz o foto de tu negocio en publicaciones listas para que las apruebes.",
         href: "/work/buffer-blaster",
       },
       {

@@ -156,8 +156,8 @@ export const caseStudies: CaseStudy[] = [
     beforeAfter: [
       {
         topic: "Creative Velocity",
-        before: "Staring at a blank screen every week or paying $400+ a month across disconnected content tools.",
-        after: "Turn one founder voice note, job-site photo, or offer into a full week of ready-to-approve ads and posts.",
+        before: "Staring at a blank screen every week, or paying for several content tools that don't talk to each other.",
+        after: "Turn a voice note, job photo or offer into draft ads and posts, ready for you to approve.",
       },
       {
         topic: "Ownership",
@@ -166,9 +166,9 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     highlights: [
-      "Converts raw founder notes and photos into structured UGC ad scripts and social posts",
+      "Turns your notes and photos into draft ads and social posts",
       "Built-in human approval queue so nothing publishes without your sign-off",
-      "Zero recurring SaaS lock-in: MACS installs and configures it around your business",
+      "No monthly software fee: MACS sets it up around your business",
     ],
     ownershipNote: "Pay once for installation and configuration. Your team owns the system and creative library.",
     sections: [
@@ -178,7 +178,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "We install it. You keep it.",
-        body: "MACS installs Buffer Blaster around your brand tone, offers, and approval rules. Your team generates fresh creative on demand while keeping 100% ownership of the system.",
+        body: "MACS installs Buffer Blaster around your brand tone, offers, and approval rules. Your team makes new posts when it needs them, and you keep ownership of the system.",
       },
     ],
   },
@@ -208,20 +208,20 @@ export const caseStudies: CaseStudy[] = [
       {
         topic: "Visual Quality",
         before: "AI-generated websites that look identical, break on mobile, and ship with invisible contrast bugs.",
-        after: "Editorial typography, verified contrast, clean mobile hierarchy, and distinct brand taste on every page.",
+        after: "Clear type, readable contrast and a clean layout on phones, in your brand's look.",
       },
       {
         topic: "Pre-Launch Review",
         before: "Shipping fast code with zero usability testing or security audits until a customer complains.",
-        after: "Built-in design critics and automated pre-ship checks that catch layout, copy, and security flaws before launch.",
+        after: "A review step before launch that checks layout, wording and the phone view.",
       },
     ],
     highlights: [
-      "Turns AI coding agents into a disciplined design studio with strict anti-slop guardrails",
-      "Enforces desktop and mobile usability, contrast, and clean hierarchy before shipping",
-      "Includes pre-launch security and bug review with zero recurring design-SaaS tax",
+      "Clear rules that keep AI-built pages from looking generic",
+      "Checks phone and desktop layout, contrast and clarity before a page goes live",
+      "No monthly software fee",
     ],
-    ownershipNote: "One installation fee lets your team own the PARÉ design bar and workflow permanently.",
+    ownershipNote: "One setup fee, and your team keeps the PARÉ workflow.",
     sections: [
       {
         title: "The problem",
@@ -229,11 +229,11 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "What we built",
-        body: "PARÉ is one studio for designing high-level products without the AI slop problem. It pairs a visual direction system with strict usability gates and pre-ship security review so every page reads like senior craft.",
+        body: "PARÉ is one studio for designing high-level products without the AI slop problem. It pairs a visual direction system with a usability review before anything goes live.",
       },
       {
         title: "How it scales",
-        body: "No bloated subscription stack. MACS installs PARÉ into your workflow so every future landing page, offer, or product update passes the same high quality bar before it ever reaches a client.",
+        body: "No bloated subscription stack. MACS installs PARÉ into your workflow so new pages go through the same review before they go live.",
       },
     ],
   },
@@ -263,17 +263,17 @@ export const caseStudies: CaseStudy[] = [
       {
         topic: "Consistency",
         before: "Posting in random bursts whenever the owner finds spare time, then going silent for weeks.",
-        after: "A repeatable weekly publishing cadence across your core social channels on autopilot.",
+        after: "A steady weekly posting rhythm across your main social channels, once you approve the posts.",
       },
       {
         topic: "Production Time",
         before: "Spending hours manually reformatting, captioning, and uploading every clip across platforms.",
-        after: "Structured creative templates and scheduled distribution that turn one shoot into weeks of presence.",
+        after: "Templates and scheduled posting, so one shoot gives you several posts.",
       },
     ],
     highlights: [
       "Built from real eCommerce operator experience running PostaTees",
-      "Automates scripted ads, recurring brand formats, and multi-platform scheduling",
+      "Repeatable brand formats and scheduling across platforms",
       "Keeps human review in charge of brand voice while removing repetitive manual posting",
     ],
     ownershipNote: "Installed around your channels and brand assets so you keep full control of your audience.",
@@ -288,7 +288,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "How it becomes leverage",
-        body: "Reusable social production saves hours every week and keeps your offers visible across platforms. Built for local service leaders, eCommerce brands, creators, and podcasts.",
+        body: "Reusable formats cut the manual posting work and keep your offers visible across platforms. Built for local service leaders, eCommerce brands, creators, and podcasts.",
       },
     ],
   },
@@ -302,7 +302,7 @@ export const caseStudies: CaseStudy[] = [
     stage: "In development for MACS clients",
     headline: "A digital helper with its own computer to handle your busywork.",
     summary:
-      "Normal AI only chats. Foundry gives your business a private AI helper with its own computer so it can actually log into your tools, watch your ads, reply to new leads in 60 seconds, and update spreadsheets while asking your permission before anything important goes out.",
+      "Foundry is a private AI helper we are building for MACS clients. The plan: it gets its own computer, so it can work in your tools, check your ads, prepare lead replies and update spreadsheets, and it asks your permission before anything important goes out.",
     heroImage: "/work/foundry-fleet-hero.webp",
     access: "client-gate",
     problem:
@@ -317,32 +317,32 @@ export const caseStudies: CaseStudy[] = [
       {
         topic: "Daily Busywork",
         before: "Spending nights copying leads, checking ad accounts, and updating spreadsheets by hand.",
-        after: "A private digital helper does the repetitive clicking, checking, and follow-up for you every day.",
+        after: "A private helper that does the repetitive clicking, checking and follow-up for you.",
       },
       {
         topic: "Trust & Control",
         before: "Worrying that an automated tool will waste ad money or text a customer the wrong thing.",
-        after: "Your helper prepares everything and pauses for your one-click thumbs-up before spending or sending.",
+        after: "Your helper prepares the work and waits for your OK before spending or sending.",
       },
     ],
     highlights: [
-      "Replies to new customer leads in under 60 seconds so you never lose a job while busy",
-      "Watches Google and Meta ads daily and flags wasted spend before it drains your budget",
-      "Pauses for your one-click approval before spending money or messaging customers",
+      "Prepares replies to new leads so they don't wait while you're busy",
+      "Checks your Google and Meta ads and flags spend that isn't working",
+      "Waits for your OK before spending money or messaging customers",
     ],
-    ownershipNote: "Your helper, its own private computer, your rules. Set up by MACS and 100% owned by your business.",
+    ownershipNote: "Your helper, its own private computer, your rules. Set up by MACS and owned by your business.",
     sections: [
       {
         title: "Why normal AI isn't enough",
         body: "ChatGPT can write an email, but it cannot log into your calendar, check your Google Ads, update your customer sheet, or follow up on missed calls. You still end up doing all the clicking yourself.",
       },
       {
-        title: "What Foundry actually does",
-        body: "Foundry gives your AI helper its own private computer. It checks your leads, monitors your ads, pulls plain-English weekly reports, and preps follow-ups so your workday feels lighter.",
+        title: "What Foundry is being built to do",
+        body: "Foundry gives your AI helper its own private computer, so it can check your leads, look at your ads, write plain-English weekly reports and prepare follow-ups.",
       },
       {
         title: "You never lose control",
-        body: "You can watch the screen live anytime, step in with one click, and decide which tasks run automatically versus which ones require your thumbs-up first.",
+        body: "You decide which tasks need your OK first. Nothing is spent or sent without it.",
       },
     ],
   },

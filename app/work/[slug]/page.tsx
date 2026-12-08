@@ -51,6 +51,13 @@ export default async function CaseStudyPage({
   const locale = await getServerLocale();
 
   const isInternal = study.visibility === "internal";
+  const inDevelopment = isInternal && /in development/i.test(study.stage ?? "");
+  const afterLegend = !isInternal
+    ? "After · What we delivered"
+    : inDevelopment
+      ? "After · What it's being built to do"
+      : `After · With ${study.name}`;
+  const afterState = !isInternal ? "Delivered" : inDevelopment ? "Planned" : `With ${study.name}`;
   const formatLabel = isInternal
     ? "Built Here · In-House System"
     : study.formatLabel ??
@@ -217,7 +224,7 @@ export default async function CaseStudyPage({
             <div className="macs-clarity__legend-spacer" />
             <div className="macs-clarity__legend-col macs-clarity__legend-col--after">
               <span className="macs-clarity__badge macs-clarity__badge--after">✓</span>
-              <span>After · What we delivered</span>
+              <span>{afterLegend}</span>
             </div>
           </div>
 
@@ -243,7 +250,7 @@ export default async function CaseStudyPage({
                   <div className="macs-clarity__meta">
                     <span className="macs-clarity__topic">{pair.topic}</span>
                     <span className="macs-clarity__state macs-clarity__state--after">
-                      <span aria-hidden="true">✓</span> Delivered
+                      <span aria-hidden="true">✓</span> {afterState}
                     </span>
                   </div>
                   <p className="macs-clarity__text">{pair.after}</p>
