@@ -90,8 +90,8 @@ test("reduced motion keeps content readable without transform animation", async 
 
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("heading", { name: /four ways to start/i })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /two perspectives help your business/i })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /^built here$/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /a father and son/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^tools you keep\.$/i })).toBeVisible();
 
   const transition = page.locator(".page-transition");
   if (await transition.count()) {
