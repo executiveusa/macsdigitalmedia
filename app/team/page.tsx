@@ -47,7 +47,7 @@ const people = [
     name: "Jeremy",
     role: "Systems Architecture & AI Automations",
     focus:
-      "Installs client-owned AI workflows, 60-second lead follow-up, and clean operational plumbing behind the scenes.",
+      "Installs client-owned AI workflows, fast lead follow-up, and clean operational plumbing behind the scenes.",
     image:
       "https://d8j0ntlcm91z4.cloudfront.net/user_33irX78ICVwRYWpFZ5l6a5vZbf5/hf_20260924_075933_350b1e07-44bc-4bac-a252-95d4fcf359ba.png",
     imagePosition: "50% 25%",

@@ -43,7 +43,7 @@ export default async function BuiltHerePage() {
       name: "Foundry",
       line: "Give your AI operator its own private computer.",
       support:
-        "Client-owned agent infrastructure for 60-second lead capture, inbox triage, and automated reporting with strict human approval gates.",
+        "Client-owned agent infrastructure for lead capture, inbox triage, and reporting with strict human approval gates.",
       href: "/work/foundry-fleet",
     },
   ] as const;

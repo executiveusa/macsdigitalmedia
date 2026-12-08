@@ -53,7 +53,7 @@ export const editorialHome: Record<Locale, EditorialHome> = {
   en: {
     metadataTitle: "MACS Digital Media | Websites, ads and follow-up for non-technical founders",
     metadataDescription:
-      "MACS Digital Media is a Seattle father-and-son digital partner building AI-ready websites, profitable Google and Meta ads, and 60-second lead capture for owner-led businesses.",
+      "MACS Digital Media is a Seattle father-and-son digital partner building AI-ready websites, profitable Google and Meta ads, and fast lead capture for owner-led businesses.",
     heroTitle: "Websites, ads and follow-up for non-technical founders.",
     heroLine:
       "We do it for you, or with you. You own every tool we build. No software subscriptions. No tech skills needed.",

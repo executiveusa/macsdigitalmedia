@@ -27,7 +27,7 @@ export default async function ProgramsPage() {
           deliverables: [
             "Auditoría completa de sitio, conversión y seguimiento actual",
             "Rediseño o rescate del hogar digital optimizado para móvil",
-            "Captura de prospectos y respuesta automática en 60 segundos",
+            "Captura de prospectos con respuesta rápida y seguimiento",
             "Estructura limpia lista para buscadores e IA (llms.txt y schema)",
           ],
           youKeep: "Dominio, código del sitio, cuentas y automatizaciones a tu nombre.",
@@ -97,7 +97,7 @@ export default async function ProgramsPage() {
           deliverables: [
             "Full clarity, trust, and conversion audit of your current setup",
             "Fast, mobile-first digital home rescue or rebuild",
-            "60-second automated lead capture and follow-up workflow",
+            "Lead capture with a fast reply and a follow-up workflow",
             "AI-search readiness (clean schema, llms.txt, and fast load times)",
           ],
           youKeep: "Your domain, website codebase, ad accounts, and installed workflows.",
