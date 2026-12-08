@@ -1,0 +1,386 @@
+/* Built Here product landing pages: screen-first hero, plain problem, three steps.
+   Uses the existing MACS tokens; no new colours or fonts. */
+
+.macs-product-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid rgba(23, 21, 18, 0.12);
+}
+
+.macs-product-hero h1 {
+  margin: 0;
+  font: 400 clamp(3rem, 5.6vw, 5.2rem)/1.02 var(--editorial-serif);
+  letter-spacing: -0.04em;
+  color: var(--macs-ink);
+}
+
+.macs-product-hero__problem {
+  margin: 1rem 0 0;
+  max-width: 36rem;
+  font: 400 1.05rem/1.6 var(--editorial-sans);
+  color: rgba(23, 21, 18, 0.8);
+}
+
+.macs-product-hero__problem strong {
+  font-weight: 650;
+  color: var(--macs-ink);
+}
+
+.macs-product-hero__ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.macs-product-hero__ways li {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(23, 21, 18, 0.14);
+  background: var(--macs-warm-white, #f6f6e9);
+  font: 600 0.84rem/1.3 var(--editorial-sans);
+  color: var(--macs-ink);
+}
+
+.macs-product-stage {
+  margin: 0;
+}
+
+.macs-product-stage__frame {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #11161b;
+  padding: 0 clamp(0.4rem, 1vw, 0.7rem) clamp(0.4rem, 1vw, 0.7rem);
+  box-shadow: 0 24px 48px rgba(5, 6, 7, 0.18);
+}
+
+.macs-product-stage__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 0.4rem;
+  color: rgba(255, 255, 255, 0.82);
+  font: 600 0.8rem/1 var(--editorial-sans);
+}
+
+.macs-product-stage__bar > span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.macs-product-stage__bar strong {
+  margin-left: 0.5rem;
+  font-weight: 600;
+}
+
+.macs-product-stage__badge {
+  margin-left: auto;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #11161b;
+  font: 700 0.72rem/1 var(--editorial-sans);
+  font-style: normal;
+}
+
+.macs-product-stage__screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f4f3ee;
+}
+
+.macs-product-stage__img {
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+
+.macs-product-stage__caption {
+  margin: 0.75rem 0.25rem 0;
+  font: 500 0.86rem/1.45 var(--editorial-sans);
+  color: rgba(23, 21, 18, 0.62);
+}
+
+/* Concept previews: generic, labeled, no names or figures. */
+.macs-concept {
+  position: absolute;
+  inset: 0;
+  padding: clamp(0.9rem, 2.4vw, 1.6rem);
+  font: 500 clamp(0.72rem, 1.1vw, 0.9rem)/1.4 var(--editorial-sans);
+  color: #11161b;
+}
+
+.macs-concept__label {
+  margin: 0 0 0.75rem;
+  font: 650 0.78rem/1.2 var(--editorial-sans);
+  color: var(--macs-blue);
+}
+
+.macs-concept--pare {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.macs-concept__page {
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(23, 21, 18, 0.1);
+}
+
+.macs-concept__line {
+  display: block;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #dfe3e7;
+}
+
+.macs-concept__line--title {
+  height: 1rem;
+  width: 75%;
+  background: #c9cfd5;
+}
+
+.macs-concept__line--short {
+  width: 55%;
+}
+
+.macs-concept__pill {
+  display: block;
+  width: 40%;
+  height: 1.4rem;
+  border-radius: 999px;
+  background: var(--macs-coral);
+  opacity: 0.85;
+}
+
+.macs-concept__block {
+  display: block;
+  height: 4.5rem;
+  border-radius: 8px;
+  background: #eef0f2;
+}
+
+.macs-concept__panel ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.macs-concept__panel li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(23, 21, 18, 0.08);
+}
+
+.macs-concept__panel li span {
+  color: #2c7a4b;
+  font-weight: 700;
+}
+
+.macs-concept__week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.4rem;
+  height: calc(100% - 2rem);
+}
+
+.macs-concept__day {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.45rem;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(23, 21, 18, 0.08);
+}
+
+.macs-concept__dayname {
+  font: 650 0.72rem/1 var(--editorial-sans);
+  color: rgba(23, 21, 18, 0.55);
+}
+
+.macs-concept__post {
+  padding: 0.3rem 0.35rem;
+  border-radius: 6px;
+  background: #e6eef7;
+  color: var(--macs-blue-dark, #244c74);
+  font: 600 clamp(0.6rem, 0.9vw, 0.74rem)/1.2 var(--editorial-sans);
+  overflow-wrap: anywhere;
+}
+
+.macs-concept--foundry {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.macs-concept__card {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(23, 21, 18, 0.1);
+}
+
+.macs-concept__card--quiet {
+  opacity: 0.7;
+}
+
+.macs-concept__card span {
+  color: rgba(23, 21, 18, 0.7);
+}
+
+.macs-concept__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.macs-concept__yes,
+.macs-concept__no {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 650;
+  color: #11161b;
+}
+
+.macs-concept__yes {
+  background: var(--macs-coral);
+  color: #ffffff;
+}
+
+.macs-concept__no {
+  border: 1px solid rgba(23, 21, 18, 0.2);
+}
+
+.macs-product-steps {
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+  border-bottom: 1px solid rgba(23, 21, 18, 0.12);
+}
+
+.macs-product-steps h2 {
+  margin: 0 0 1.5rem;
+  font: 400 clamp(2rem, 3.6vw, 3.1rem)/1.08 var(--editorial-serif);
+  letter-spacing: -0.03em;
+}
+
+.macs-product-steps ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.macs-product-steps li {
+  counter-increment: step;
+  padding: 1.25rem 1.35rem;
+  border-radius: 16px;
+  background: var(--macs-warm-white, #f6f6e9);
+  font: 500 1.02rem/1.55 var(--editorial-sans);
+  color: var(--macs-ink);
+}
+
+.macs-product-steps li::before {
+  content: "Step " counter(step);
+  display: block;
+  margin-bottom: 0.4rem;
+  font: 650 0.8rem/1.2 var(--editorial-sans);
+  color: var(--macs-blue);
+}
+
+.macs-product-steps__summary {
+  max-width: 44rem;
+  margin: 1.75rem 0 0;
+  font: 400 1.03rem/1.65 var(--editorial-sans);
+  color: rgba(23, 21, 18, 0.78);
+}
+
+@media (max-width: 960px) {
+  /* Phone order: name, promise, then the screen, then the rest. */
+  .macs-product-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .macs-product-hero__copy {
+    display: contents;
+  }
+
+  .macs-product-hero .macs-case-hero__category { order: 1; }
+  .macs-product-hero h1 { order: 2; }
+  .macs-product-hero .macs-case-hero__headline { order: 3; }
+  .macs-product-stage { order: 4; margin-top: 1.25rem; }
+  .macs-product-hero__problem { order: 5; margin-top: 1.25rem; }
+  .macs-product-hero__ways { order: 6; }
+  .macs-product-hero .macs-case-hero__actions { order: 7; }
+
+  .macs-product-steps ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .macs-concept--pare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .macs-concept__page {
+    display: none;
+  }
+
+  .macs-concept__panel ul {
+    gap: 0.3rem;
+  }
+
+  .macs-concept__panel li {
+    padding: 0.32rem 0.55rem;
+  }
+
+  .macs-concept__panel li:nth-child(n + 5) {
+    display: none;
+  }
+
+  .macs-concept__week {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .macs-concept__day:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+/* Homepage headline: the plain-English headline is longer than the old one,
+   so keep it to about four lines on desktop and never hyphenate it. */
+#editorial-hero-title {
+  hyphens: manual;
+  overflow-wrap: normal;
+}
+
+@media (min-width: 1024px) {
+  .editorial-hero h1#editorial-hero-title {
+    font-size: clamp(3.2rem, 4.4vw, 5.8rem);
+  }
+}

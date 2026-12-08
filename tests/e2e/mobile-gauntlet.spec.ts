@@ -49,7 +49,7 @@ test("home keeps the primary action readable and reachable on required phone wid
     await page.setViewportSize(viewport);
     await page.goto("/");
 
-    await expect(page.getByRole("heading", { level: 1, name: /digital partner for non-technical founders/i })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: /websites, ads and follow-up for non-technical founders/i })).toBeVisible();
     await expectTouchTarget(page.getByRole("button", { name: /^menu$/i }));
 
     const body = page.locator("body");

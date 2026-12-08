@@ -223,6 +223,7 @@ export default async function HomePage() {
         <div className="editorial-shell">
           <div className="editorial-heading editorial-heading--wide">
             <h2 id="built-title">{home.builtTitle}</h2>
+            {home.builtLine ? <p>{home.builtLine}</p> : null}
           </div>
           <div className="editorial-built__grid">
             {home.builtItems.map((item) => (

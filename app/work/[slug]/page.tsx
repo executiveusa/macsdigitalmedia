@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { FoundryStage } from "@/components/foundry-stage";
+import { ClientGate } from "@/components/client-gate";
+import { ProductPreview } from "@/components/product-preview";
 import { RollingTextLink, StaggerItem } from "@/components/motion";
 import { caseStudies, getCaseStudy } from "@/lib/case-studies";
+import { getServerLocale } from "@/lib/server-preferences";
 
 export function generateStaticParams() {
   return caseStudies.map((study) => ({ slug: study.slug }));
@@ -46,6 +48,7 @@ export default async function CaseStudyPage({
 
   const study = getCaseStudy(slug);
   if (!study) notFound();
+  const locale = await getServerLocale();
 
   const isInternal = study.visibility === "internal";
   const formatLabel = isInternal
@@ -59,92 +62,143 @@ export default async function CaseStudyPage({
   return (
     <div className="editorial-page editorial-page--white macs-case-page">
       <div className="editorial-shell">
+        {isInternal && study.preview ? (
+          <>
+            <header className="macs-product-hero">
+              <div className="macs-product-hero__copy">
+                <p className="macs-case-hero__category">
+                  {study.lane} · Built Here · {study.stage}
+                </p>
+                <h1>{study.name}</h1>
+                <p className="macs-case-hero__headline">{study.headline}</p>
+                {study.problem ? (
+                  <p className="macs-product-hero__problem">
+                    <strong>The problem:</strong> {study.problem}
+                  </p>
+                ) : null}
+                <ul className="macs-product-hero__ways" aria-label="How you get it">
+                  <li>Done for you</li>
+                  <li>Done with you</li>
+                  <li>No monthly software fee</li>
+                </ul>
+                <div className="macs-case-hero__actions">
+                  <RollingTextLink
+                    href={`/apply?program=${study.lane.toLowerCase()}`}
+                    label={`Ask about ${study.name}`}
+                    className="macs-btn macs-btn--primary"
+                  />
+                  {study.access === "client-gate" ? (
+                    <ClientGate
+                      locale={locale}
+                      name={study.name}
+                      productId={study.slug}
+                      heroImage={study.preview.kind === "real" ? study.preview.image : undefined}
+                    />
+                  ) : null}
+                </div>
+              </div>
+              <ProductPreview study={study} />
+            </header>
+
+            {study.steps?.length ? (
+              <section className="macs-product-steps" aria-labelledby="product-steps-title">
+                <h2 id="product-steps-title">How it works for you</h2>
+                <ol>
+                  {study.steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+                <p className="macs-product-steps__summary">{study.summary}</p>
+              </section>
+            ) : null}
+          </>
+        ) : (
+          <>
         <header className="macs-case-hero">
-          <div className="macs-case-hero__copy">
-            <p className="macs-case-hero__category">
-              {study.lane} · {formatLabel}
-            </p>
-            <h1>{study.name}</h1>
-            <p className="macs-case-hero__headline">{study.headline}</p>
-            <p className="macs-case-hero__summary">{study.summary}</p>
-            {study.collaboration ? (
-              <p className="macs-case-hero__credit">{study.collaboration}</p>
-            ) : null}
-            {study.credit ? (
-              <p className="macs-case-hero__credit">{study.credit}</p>
-            ) : null}
-
-            <div className="macs-case-hero__actions">
-              {study.liveUrl ? (
-                <a
-                  className="macs-btn macs-btn--primary"
-                  href={study.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span>Visit live site</span>
-                  <span className="macs-btn__arrow" aria-hidden="true">↗</span>
-                </a>
-              ) : (
-                <RollingTextLink
-                  href={`/apply?program=${study.lane.toLowerCase()}`}
-                  label={`Ask about installing ${study.name}`}
-                  className="macs-btn macs-btn--primary"
+            <div className="macs-case-hero__copy">
+              <p className="macs-case-hero__category">
+                {study.lane} · {formatLabel}
+              </p>
+              <h1>{study.name}</h1>
+              <p className="macs-case-hero__headline">{study.headline}</p>
+              <p className="macs-case-hero__summary">{study.summary}</p>
+              {study.collaboration ? (
+                <p className="macs-case-hero__credit">{study.collaboration}</p>
+              ) : null}
+              {study.credit ? (
+                <p className="macs-case-hero__credit">{study.credit}</p>
+              ) : null}
+  
+              <div className="macs-case-hero__actions">
+                {study.liveUrl ? (
+                  <a
+                    className="macs-btn macs-btn--primary"
+                    href={study.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span>Visit live site</span>
+                    <span className="macs-btn__arrow" aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <RollingTextLink
+                    href={`/apply?program=${study.lane.toLowerCase()}`}
+                    label={`Ask about installing ${study.name}`}
+                    className="macs-btn macs-btn--primary"
+                  />
+                )}
+                <Link className="macs-underline-cta macs-underline-cta--dark" href="/work">
+                  <span>All selected work</span>
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+            </div>
+  
+            <dl className="macs-case-meta">
+              <div>
+                <dt>Program</dt>
+                <dd>{study.lane}</dd>
+              </div>
+              {study.industry ? (
+                <div>
+                  <dt>Category</dt>
+                  <dd>{study.industry}</dd>
+                </div>
+              ) : null}
+              {study.stage ? (
+                <div>
+                  <dt>Status</dt>
+                  <dd>{study.stage}</dd>
+                </div>
+              ) : null}
+              <div>
+                <dt>Ownership</dt>
+                <dd>{isInternal ? "Installed & client-owned" : "100% client-owned"}</dd>
+              </div>
+            </dl>
+          </header>
+  
+          {study.heroImage ? (
+            <figure className="macs-case-stage">
+              <div className="macs-case-stage__frame">
+                <Image
+                  src={study.heroImage}
+                  alt={`${study.name} showcase preview`}
+                  fill
+                  priority
+                  sizes="(max-width: 900px) 100vw, 90vw"
+                  className={
+                    isInternal
+                      ? "macs-case-stage__img macs-case-stage__img--contain"
+                      : "macs-case-stage__img"
+                  }
                 />
-              )}
-              <Link className="macs-underline-cta macs-underline-cta--dark" href="/work">
-                <span>All selected work</span>
-                <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-          </div>
-
-          <dl className="macs-case-meta">
-            <div>
-              <dt>Program</dt>
-              <dd>{study.lane}</dd>
-            </div>
-            {study.industry ? (
-              <div>
-                <dt>Category</dt>
-                <dd>{study.industry}</dd>
               </div>
-            ) : null}
-            {study.stage ? (
-              <div>
-                <dt>Status</dt>
-                <dd>{study.stage}</dd>
-              </div>
-            ) : null}
-            <div>
-              <dt>Ownership</dt>
-              <dd>{isInternal ? "Installed & client-owned" : "100% client-owned"}</dd>
-            </div>
-          </dl>
-        </header>
-
-        {study.slug === "foundry-fleet" ? (
-          <div className="macs-case-stage">
-            <FoundryStage />
-          </div>
-        ) : study.heroImage ? (
-          <figure className="macs-case-stage">
-            <div className="macs-case-stage__frame">
-              <Image
-                src={study.heroImage}
-                alt={`${study.name} showcase preview`}
-                fill
-                priority
-                sizes="(max-width: 900px) 100vw, 90vw"
-                className={
-                  isInternal
-                    ? "macs-case-stage__img macs-case-stage__img--contain"
-                    : "macs-case-stage__img"
-                }
-              />
-            </div>
-          </figure>
-        ) : null}
+            </figure>
+          ) : null}
+  
+          </>
+        )}
 
         <section className="macs-case-tension" aria-labelledby="case-tension-title">
           <div className="macs-case-tension__head">

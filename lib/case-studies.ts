@@ -20,6 +20,16 @@ export type CaseStudy = {
   ownershipNote: string;
   sections: Array<{ title: string; body: string }>;
   evidence?: Array<{ image: string; caption: string }>;
+  /** Built Here landing pages: the real problem, in plain words, for a non-technical founder. */
+  problem?: string;
+  /** Built Here landing pages: three plain steps from the client's side. */
+  steps?: string[];
+  /**
+   * Built Here landing pages: what fills the hero frame.
+   * "real" = a captured screen of the actual software (image required).
+   * "preview" = a labeled concept of the screen, used until a real capture exists.
+   */
+  preview?: { kind: "real"; image: string; caption: string } | { kind: "preview"; caption: string };
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -125,11 +135,24 @@ export const caseStudies: CaseStudy[] = [
     visibility: "internal",
     format: "product",
     industry: "Creative Infrastructure",
-    stage: "Installed for MACS Clients",
+    stage: "In-house for MACS clients",
     headline: "A client-owned content engine for UGC ads and weekly social media.",
     summary:
       "Buffer Blaster is an in-house MACS content system we install for customers who need UGC ads and social media production at scale without stacking expensive monthly subscriptions. We configure it around your brand voice, and you keep control of the system.",
-    heroImage: "/work/buffer-blaster-hero.webp",
+    heroImage: "/work/buffer-blaster-queue.webp",
+    access: "client-gate",
+    problem:
+      "You have good work to show, but no time to turn it into ads and posts every week.",
+    steps: [
+      "Send a voice note, a job photo or the offer you want to push.",
+      "Buffer Blaster drafts posts and ad ideas in your brand's voice.",
+      "You approve what goes out. Nothing posts without your OK.",
+    ],
+    preview: {
+      kind: "real",
+      image: "/work/buffer-blaster-queue.webp",
+      caption: "Real Buffer Blaster screen: posts waiting for approval. Sample brands, not client data.",
+    },
     beforeAfter: [
       {
         topic: "Creative Velocity",
@@ -166,12 +189,21 @@ export const caseStudies: CaseStudy[] = [
     visibility: "internal",
     format: "product",
     industry: "Design & Quality Systems",
-    stage: "Installed for MACS Clients",
+    stage: "In-house for MACS clients",
     headline: "Design high-craft web products without the AI slop problem.",
     summary:
       "PARÉ is MACS Digital Media’s in-house editorial design and review system. We built it so AI-assisted web builds ship with senior art direction, Steve Krug usability discipline, and pre-launch security checks instead of generic templates.",
     liveAvailable: false,
     heroImage: "/work/pare-hero.webp",
+    access: "client-gate",
+    problem:
+      "AI-built websites go up fast, then break on phones or look like every other site, and buyers notice.",
+    steps: [
+      "We set the look and the rules for your brand once.",
+      "Every new page is checked on phone and desktop for clarity, contrast and security.",
+      "Only pages that pass go live.",
+    ],
+    preview: { kind: "preview", caption: "Preview of the PARÉ page review. Not a live screen." },
     beforeAfter: [
       {
         topic: "Visual Quality",
@@ -213,11 +245,20 @@ export const caseStudies: CaseStudy[] = [
     format: "product",
     credit: "Developed by Stavarai McSwain",
     industry: "Social Publishing Automation",
-    stage: "Installed for MACS Clients",
+    stage: "In-house for MACS clients",
     headline: "Automate your entire social media publishing rhythm.",
     summary:
       "Posta Studio is an in-house MACS social publishing system developed by Stavarai. We install it for founders, local businesses, and eCommerce brands that need repeatable short-form content and scheduled distribution without posting by hand.",
     heroImage: "/work/posta-studios-hero.webp",
+    access: "client-gate",
+    problem:
+      "You post in bursts when you find a spare hour, then go quiet for weeks.",
+    steps: [
+      "Plan the month's posts on one calendar.",
+      "Each post is shaped for every channel in your brand's look.",
+      "Posts go out on schedule once you approve them.",
+    ],
+    preview: { kind: "preview", caption: "Preview of the Posta Studio calendar. Not a live screen." },
     beforeAfter: [
       {
         topic: "Consistency",
@@ -252,62 +293,26 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    slug: "fish-on",
-    lane: "Momentum",
-    name: "Fish On",
-    visibility: "internal",
-    format: "product",
-    industry: "Source-Grounded AI Agents",
-    stage: "Private Client Pattern",
-    headline: "A source-grounded AI assistant that cites real rules instead of guessing.",
-    summary:
-      "Fish On is an in-house MACS reference agent pattern we adapt and install for businesses that need a bilingual assistant answering strictly from verified documents, policies, and live data sources.",
-    heroImage: "/work/fish-on-hero.webp",
-    beforeAfter: [
-      {
-        topic: "Accuracy",
-        before: "Generic chatbots that hallucinate rules, pricing, or availability and erode customer trust.",
-        after: "Source-grounded answers that show verified dates and cite the exact official source every time.",
-      },
-      {
-        topic: "Bilingual Reach",
-        before: "Dense English-only PDFs that leave Spanish-speaking customers stuck or calling support.",
-        after: "Plain-English and Spanish answers delivered instantly from your real company knowledge base.",
-      },
-    ],
-    highlights: [
-      "Answers strictly from trusted sources with visible citations and checked dates",
-      "Native English and Spanish support out of the box",
-      "Installed privately under client authentication and operating rules",
-    ],
-    ownershipNote: "Deployed as a private, client-controlled system using your own verified documents and guardrails.",
-    sections: [
-      {
-        title: "The problem",
-        body: "Critical rules and customer answers often live in dense PDFs and scattered pages. Getting a straight, reliable answer should not require digging through five documents.",
-      },
-      {
-        title: "What MACS built",
-        body: "A specialized agent grounded in official Texas Parks and Wildlife sources that shows checked dates, cites every answer, and speaks both English and Spanish.",
-      },
-      {
-        title: "How it is delivered",
-        body: "MACS adapts this exact architecture into a private customer-controlled assistant for your business, connected to your own SOPs, pricing rules, and approval gates.",
-      },
-    ],
-  },
-  {
     slug: "foundry-fleet",
     lane: "Scale",
     name: "Foundry",
     visibility: "internal",
     format: "product",
     industry: "AI Business Helper",
-    stage: "Installed for MACS Clients",
+    stage: "In development for MACS clients",
     headline: "A digital helper with its own computer to handle your busywork.",
     summary:
       "Normal AI only chats. Foundry gives your business a private AI helper with its own computer so it can actually log into your tools, watch your ads, reply to new leads in 60 seconds, and update spreadsheets while asking your permission before anything important goes out.",
     heroImage: "/work/foundry-fleet-hero.webp",
+    access: "client-gate",
+    problem:
+      "Your nights go to copying leads, checking ads and updating spreadsheets by hand.",
+    steps: [
+      "Your helper gets its own private computer, separate from every other business.",
+      "It gets the busywork ready: lead replies, ad checks and weekly reports.",
+      "It waits for your OK before it spends money or messages anyone.",
+    ],
+    preview: { kind: "preview", caption: "Preview of a Foundry approval. Not a live screen." },
     beforeAfter: [
       {
         topic: "Daily Busywork",

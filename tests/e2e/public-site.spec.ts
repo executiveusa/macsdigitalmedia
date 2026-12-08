@@ -28,7 +28,6 @@ const productRoutes = [
   "/work/buffer-blaster",
   "/work/pare",
   "/work/posta-studio",
-  "/work/fish-on",
   "/work/foundry-fleet",
 ] as const;
 
@@ -121,12 +120,12 @@ test("homepage passes the reduced Krug trunk test", async ({ page }) => {
   await page.goto("/");
 
   await expect(
-    page.getByRole("heading", { level: 1, name: /a digital partner for non-technical founders/i }),
+    page.getByRole("heading", { level: 1, name: /websites, ads and follow-up for non-technical founders/i }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /tell us what's important/i }).first(),
+    page.getByRole("link", { name: /get my plain-english plan/i }).first(),
   ).toBeVisible();
-  await expect(page.getByText(/Father \+ son · Built in the Pacific Northwest/i)).toBeVisible();
+  await expect(page.getByText(/Father-and-son team · Seattle, WA/i)).toBeVisible();
   await expect(page.locator(".editorial-hero__image")).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });
@@ -141,7 +140,7 @@ test("homepage presents the approved four-way architecture and current Built Her
     await expect(page.getByText(name, { exact: true }).first()).toBeVisible();
   }
 
-  await expect(page.getByRole("heading", { name: /^built here$/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^tools you keep\.$/i })).toBeVisible();
   for (const product of ["Buffer Blaster", "PARÉ", "Posta Studio", "Foundry"]) {
     await expect(page.getByText(product, { exact: true }).first()).toBeVisible();
   }
@@ -168,9 +167,9 @@ test("work and Built Here pages use current product positioning", async ({ page 
 test("Built Here product pages protect screenshot framing", async ({ page }) => {
   for (const route of productRoutes) {
     await page.goto(route);
-    const hero = page.locator(".editorial-case-study-hero__media");
-    await expect(hero).toBeVisible();
-    await expect(hero).toHaveCSS("background-size", "contain");
+    const stage = page.locator(".macs-product-stage");
+    await expect(stage).toBeVisible();
+    await expect(stage.locator("figcaption")).toBeVisible();
     await expectNoHorizontalOverflow(page);
   }
 });
@@ -315,7 +314,7 @@ test("reduced-motion mode keeps the complete static experience", async ({ page }
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.locator(".editorial-hero__image")).toBeVisible();
   await expect(page.getByRole("heading", { name: /four ways to start/i })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /^built here$/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^tools you keep\.$/i })).toBeVisible();
 });
 
 test("book route degrades to verified email when no booking URL is configured", async ({ page }) => {
@@ -382,8 +381,8 @@ test.describe("Built Here client gates", () => {
       await page.goto(route);
       await expect(page.getByText(/MACS In-House Product/i).first()).toBeVisible();
       await expect(page.getByRole("button", { name: /client preview|vista previa para clientes/i })).toBeVisible();
-      await expect(page.locator(".editorial-case-study-hero__credit").filter({ hasText: /Built in-house by MACS/i })).toBeVisible();
-      await expect(page.locator('.editorial-case-study-hero__actions a[href^="http"]')).toHaveCount(0);
+      await expect(page.locator(".macs-product-hero .macs-case-hero__category").filter({ hasText: /Built Here/i })).toBeVisible();
+      await expect(page.locator('.macs-product-hero a[href^="http"]')).toHaveCount(0);
     }
   });
 
